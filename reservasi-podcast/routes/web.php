@@ -22,12 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Placeholder sementara, nanti diganti ReservasiController
-    Route::get('/reservasi', fn () => 'Reservasi Saya (segera)')->name('reservations.index');
-    Route::get('/reservasi/buat', [ReservasiController::class, 'create'])->name('reservations.create');
-    Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservations.store');
-});
     Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservations.index');
     Route::get('/reservasi/buat', [ReservasiController::class, 'create'])->name('reservations.create');
     Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservations.store');
     Route::get('/reservasi/{reservasi}', [ReservasiController::class, 'show'])->name('reservations.show');
     Route::post('/reservasi/{reservasi}/foto', [DokumentasiFotoController::class, 'store'])->name('dokumentasi.store');
+});
