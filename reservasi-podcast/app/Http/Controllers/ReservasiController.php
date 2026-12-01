@@ -55,7 +55,30 @@ class ReservasiController extends Controller
             }
         });
 
-        return redirect()->route('dashboard')
-            ->with('success', 'Reservasi berhasil diajukan dan menunggu verifikasi admin.');
+                return redirect()->route('reservations.index')
+                ->with('success', 'Reservasi berhasil diajukan dan menunggu verifikasi admin.');
     }
+            public function index()
+            {
+                $reservasi = Reservasi::with('ruang')
+                    ->where('user_id', auth()->id())
+                    ->orderByDesc('tanggal_reservasi')
+                    ->orderByDesc('waktu_mulai')
+                    ->get();
+
+                return view('reservasi.index', compact('reservasi'));
+            }
+
+            public function show(Reservasi $reservasi)
+            {
+                abort_unless($reservasi->user_id === auth()->id(), 403);
+
+                $reservasi->load('ruang', 'fasilitas', 'dokumentasi');
+
+                return view('reservasi.show', [
+                    'reservasi' => $reservasi,
+                    'sebelum'   => $reservasi->dokumentasi->where('jenis_foto', 'sebelum'),
+                    'sesudah'   => $reservasi->dokumentasi->where('jenis_foto', 'sesudah'),
+                ]);
+            }
 }
