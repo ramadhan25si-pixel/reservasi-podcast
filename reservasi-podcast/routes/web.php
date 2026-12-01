@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ReservasiController;
+use App\Http\Controllers\DokumentasiFotoController;
 
 // Halaman publik (Guest)
 Route::get('/', [GuestController::class, 'beranda'])->name('beranda');
@@ -25,3 +26,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/reservasi/buat', [ReservasiController::class, 'create'])->name('reservations.create');
     Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservations.store');
 });
+    Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservations.index');
+    Route::get('/reservasi/buat', [ReservasiController::class, 'create'])->name('reservations.create');
+    Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservations.store');
+    Route::get('/reservasi/{reservasi}', [ReservasiController::class, 'show'])->name('reservations.show');
+    Route::post('/reservasi/{reservasi}/foto', [DokumentasiFotoController::class, 'store'])->name('dokumentasi.store');
